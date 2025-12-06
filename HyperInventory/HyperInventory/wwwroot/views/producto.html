@@ -1,0 +1,513 @@
+﻿<!DOCTYPE html>
+<html data-bs-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - HyperInventory</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-glow: #00d4ff;
+            --secondary-glow: #0066ff;
+            --accent-purple: #b300ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        /* Static Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0a1a 0%, #000000 100%);
+        }
+
+            .bg-animation::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-image: radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(179, 0, 255, 0.05) 0%, transparent 50%);
+                opacity: 0.7;
+            }
+
+        /* Navbar Glassmorphism */
+        .navbar {
+            background: rgba(10, 10, 26, 0.7) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand img {
+            filter: drop-shadow(0 0 5px rgba(0, 212, 255, 0.3));
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover img {
+            filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.5));
+        }
+
+        .nav-link {
+            position: relative;
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            transition: all 0.3s ease;
+        }
+
+            .nav-link::before {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                width: 0;
+                height: 2px;
+                background: linear-gradient(90deg, var(--primary-glow), var(--accent-purple));
+                transform: translateX(-50%);
+                transition: width 0.3s ease;
+            }
+
+            .nav-link:hover {
+                color: var(--primary-glow) !important;
+            }
+
+                .nav-link:hover::before {
+                    width: 80%;
+                }
+
+        /* Main Content */
+        .main-content {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff, var(--primary-glow), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-bottom: 2rem;
+        }
+
+        .btn-custom {
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary-glow), var(--accent-purple));
+            color: #000;
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+        }
+
+            .btn-primary-custom:hover {
+                box-shadow: 0 8px 30px rgba(0, 212, 255, 0.6);
+            }
+
+        .btn-outline-custom {
+            background: rgba(10, 10, 26, 0.6);
+            border: 1px solid var(--primary-glow);
+            color: var(--primary-glow);
+            backdrop-filter: blur(10px);
+        }
+
+            .btn-outline-custom:hover {
+                background: rgba(0, 212, 255, 0.1);
+                box-shadow: 0 8px 30px rgba(0, 212, 255, 0.3);
+            }
+
+        /* Table Styling */
+        .table-container {
+            background: rgba(10, 10, 26, 0.6);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        .table {
+            color: #ffffff;
+            margin-bottom: 0;
+        }
+
+            .table thead th {
+                background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(179, 0, 255, 0.2));
+                border-bottom: 2px solid var(--primary-glow);
+                color: var(--primary-glow);
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                padding: 1rem;
+            }
+
+            .table tbody tr {
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                transition: all 0.3s ease;
+            }
+
+                .table tbody tr:hover {
+                    background: rgba(0, 212, 255, 0.1);
+                }
+
+            .table tbody td {
+                padding: 1rem;
+                vertical-align: middle;
+            }
+
+        /* Action Buttons in Table */
+        .btn-action {
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 0.2rem;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #000;
+        }
+
+            .btn-edit:hover {
+                box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+            color: #fff;
+        }
+
+            .btn-delete:hover {
+                box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+            }
+
+        /* Modal Styling */
+        .modal-content {
+            background: rgba(10, 10, 26, 0.95) !important;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+        }
+
+        .modal-header {
+            border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .modal-title {
+            background: linear-gradient(135deg, var(--primary-glow), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .modal-footer {
+            border-top: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(0, 212, 255, 0.3) !important;
+            color: #ffffff !important;
+            border-radius: 10px;
+            padding: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+            .form-control:focus {
+                background: rgba(255, 255, 255, 0.1) !important;
+                border-color: var(--primary-glow) !important;
+                box-shadow: 0 0 20px rgba(0, 212, 255, 0.3) !important;
+            }
+
+            .form-control::placeholder {
+                color: rgba(255, 255, 255, 0.4);
+            }
+
+        /* Button Variants */
+        .btn-success {
+            background: linear-gradient(135deg, #00d4ff, #0066ff) !important;
+            border: none !important;
+            color: #000 !important;
+            font-weight: 600;
+        }
+
+            .btn-success:hover {
+                box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+            }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #ffd700, #ffed4e) !important;
+            border: none !important;
+            color: #000 !important;
+            font-weight: 600;
+        }
+
+            .btn-warning:hover {
+                box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+            }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border: 1px solid rgba(255, 255, 255, 0.3) !important;
+            color: #ffffff !important;
+        }
+
+            .btn-secondary:hover {
+                background: rgba(255, 255, 255, 0.2) !important;
+            }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d4ff, #0066ff) !important;
+            border: none !important;
+            color: #000 !important;
+            font-weight: 600;
+        }
+
+            .btn-primary:hover {
+                box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+            }
+
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <img src="/img/logo.png" height="50" alt="HyperInventory" />
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html">Inicio</a>
+                    <a class="nav-link" href="cliente.html">Clientes</a>
+                    <a class="nav-link active" href="producto.html">Productos</a>
+                    <a class="nav-link" href="proveedor.html">Proveedores</a>
+                    <a class="nav-link" href="inventario.html">Inventario</a>
+                    <a class="nav-link" href="pedido.html">Pedidos</a>
+                    <a class="nav-link" href="pedido_detalle.html">Facturas</a>
+                    <a class="nav-link" href="sucursal.html">Sucursales</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">Gestión de Productos</h1>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalBuscar">
+                    🔍 Buscar productos
+                </button>
+                <button class="btn-custom btn-primary-custom" data-bs-toggle="modal" data-bs-target="#modalNuevo">
+                    ➕ Nuevo producto
+                </button>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Precio</th>
+                                <th>ID Proveedor</th>
+                                <th style="width:200px;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaProductos">
+                            <!-- Datos de ejemplo -->
+                            <tr>
+                                <td>1</td>
+                                <td>Laptop HP</td>
+                                <td>Laptop i7 16GB RAM</td>
+                                <td>$899.99</td>
+                                <td>1</td>
+                                <td>
+                                    <button class="btn-action btn-edit" onclick="editarProducto(1, 'Laptop HP', 'Laptop i7 16GB RAM', 899.99, 1)">✏️ Editar</button>
+                                    <button class="btn-action btn-delete">🗑️ Eliminar</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL - NUEVO PRODUCTO -->
+    <div class="modal fade" id="modalNuevo" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">➕ Nuevo producto</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formNuevo">
+                        <input class="form-control mb-3" type="text" name="nombre_producto" placeholder="Nombre" required>
+                        <input class="form-control mb-3" type="text" name="descripcion_producto" placeholder="Descripción" required>
+                        <input class="form-control mb-3" type="number" step="0.01" name="precio_producto" placeholder="Precio" required>
+                        <input class="form-control mb-3" type="number" name="id_proveedor" placeholder="ID Proveedor" required>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success flex-grow-1">Guardar</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL - BUSCAR PRODUCTO -->
+    <div class="modal fade" id="modalBuscar" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🔍 Buscar productos</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formBuscar">
+                        <input class="form-control mb-3" type="text" placeholder="Nombre o descripción..." id="inputBuscar">
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" id="btnBuscar" class="btn btn-primary">Buscar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL - EDITAR PRODUCTO -->
+    <div class="modal fade" id="modalEditar" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">✏️ Editar producto</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formEditar">
+                        <input id="editId" type="hidden">
+                        <input id="editNombre" class="form-control mb-3" type="text" placeholder="Nombre">
+                        <input id="editDescripcion" class="form-control mb-3" type="text" placeholder="Descripción">
+                        <input id="editPrecio" class="form-control mb-3" type="number" step="0.01" placeholder="Precio">
+                        <input id="editProveedor" class="form-control mb-3" type="number" placeholder="ID Proveedor">
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button id="btnActualizar" class="btn btn-warning">Actualizar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10, 10, 26, 0.95)';
+                navbar.style.boxShadow = '0 10px 40px rgba(0, 0, 0, 0.5)';
+            } else {
+                navbar.style.background = 'rgba(10, 10, 26, 0.7)';
+                navbar.style.boxShadow = '0 8px 32px rgba(0, 0, 0, 0.3)';
+            }
+        });
+
+        // Función para abrir modal de edición con datos cargados
+        function editarProducto(id, nombre, descripcion, precio, idProveedor) {
+            document.getElementById("editId").value = id;
+            document.getElementById("editNombre").value = nombre;
+            document.getElementById("editDescripcion").value = descripcion;
+            document.getElementById("editPrecio").value = precio;
+            document.getElementById("editProveedor").value = idProveedor;
+
+            const modal = new bootstrap.Modal(document.getElementById("modalEditar"));
+            modal.show();
+        }
+
+        // Limpiar backdrops de modales
+        document.addEventListener('hidden.bs.modal', function () {
+            const backdrops = document.querySelectorAll('.modal-backdrop');
+            backdrops.forEach(b => b.remove());
+        });
+    </script>
+
+    <script src="producto.js"></script>
+</body>
+</html>

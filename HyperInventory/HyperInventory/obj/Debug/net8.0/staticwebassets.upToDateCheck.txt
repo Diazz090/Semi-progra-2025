@@ -1,0 +1,17 @@
+wwwroot\img\im.png
+wwwroot\img\img.png
+wwwroot\views\cliente.html
+wwwroot\views\cliente.js
+wwwroot\views\index.html
+wwwroot\views\inventario.html
+wwwroot\views\inventario.js
+wwwroot\views\pedido.js
+wwwroot\views\pedido_detalle.html
+wwwroot\views\pedido_detalle.js
+wwwroot\views\producto.html
+wwwroot\views\producto.js
+wwwroot\views\proveedor.html
+wwwroot\views\proveedor.js
+wwwroot\views\sucursal.html
+wwwroot\views\Sucursal.js
+wwwroot\views\pedido.html

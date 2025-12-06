@@ -1,0 +1,122 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\wacho\\source\\repos\\HyperInventory\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{4CF350E7-E6E3-42CB-B021-8ED224664D80}|HyperInventory\\HyperInventory.csproj|c:\\users\\wacho\\source\\repos\\hyperinventory\\hyperinventory\\wwwroot\\views\\cliente.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4CF350E7-E6E3-42CB-B021-8ED224664D80}|HyperInventory\\HyperInventory.csproj|solutionrelative:hyperinventory\\wwwroot\\views\\cliente.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4CF350E7-E6E3-42CB-B021-8ED224664D80}|HyperInventory\\HyperInventory.csproj|c:\\users\\wacho\\source\\repos\\hyperinventory\\hyperinventory\\wwwroot\\views\\cliente.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4CF350E7-E6E3-42CB-B021-8ED224664D80}|HyperInventory\\HyperInventory.csproj|solutionrelative:hyperinventory\\wwwroot\\views\\cliente.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4CF350E7-E6E3-42CB-B021-8ED224664D80}|HyperInventory\\HyperInventory.csproj|c:\\users\\wacho\\source\\repos\\hyperinventory\\hyperinventory\\wwwroot\\views\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4CF350E7-E6E3-42CB-B021-8ED224664D80}|HyperInventory\\HyperInventory.csproj|solutionrelative:hyperinventory\\wwwroot\\views\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4CF350E7-E6E3-42CB-B021-8ED224664D80}|HyperInventory\\HyperInventory.csproj|c:\\users\\wacho\\source\\repos\\hyperinventory\\hyperinventory\\wwwroot\\views\\inventario.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4CF350E7-E6E3-42CB-B021-8ED224664D80}|HyperInventory\\HyperInventory.csproj|solutionrelative:hyperinventory\\wwwroot\\views\\inventario.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4CF350E7-E6E3-42CB-B021-8ED224664D80}|HyperInventory\\HyperInventory.csproj|c:\\users\\wacho\\source\\repos\\hyperinventory\\hyperinventory\\controllers\\inventarioscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4CF350E7-E6E3-42CB-B021-8ED224664D80}|HyperInventory\\HyperInventory.csproj|solutionrelative:hyperinventory\\controllers\\inventarioscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4CF350E7-E6E3-42CB-B021-8ED224664D80}|HyperInventory\\HyperInventory.csproj|c:\\users\\wacho\\source\\repos\\hyperinventory\\hyperinventory\\wwwroot\\views\\inventario.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4CF350E7-E6E3-42CB-B021-8ED224664D80}|HyperInventory\\HyperInventory.csproj|solutionrelative:hyperinventory\\wwwroot\\views\\inventario.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "cliente.js",
+              "DocumentMoniker": "C:\\Users\\wacho\\source\\repos\\HyperInventory\\HyperInventory\\wwwroot\\views\\cliente.js",
+              "RelativeDocumentMoniker": "HyperInventory\\wwwroot\\views\\cliente.js",
+              "ToolTip": "C:\\Users\\wacho\\source\\repos\\HyperInventory\\HyperInventory\\wwwroot\\views\\cliente.js",
+              "RelativeToolTip": "HyperInventory\\wwwroot\\views\\cliente.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-12-01T03:22:49.942Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "cliente.html",
+              "DocumentMoniker": "C:\\Users\\wacho\\source\\repos\\HyperInventory\\HyperInventory\\wwwroot\\views\\cliente.html",
+              "RelativeDocumentMoniker": "HyperInventory\\wwwroot\\views\\cliente.html",
+              "ToolTip": "C:\\Users\\wacho\\source\\repos\\HyperInventory\\HyperInventory\\wwwroot\\views\\cliente.html",
+              "RelativeToolTip": "HyperInventory\\wwwroot\\views\\cliente.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-12-01T03:18:54.208Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\Users\\wacho\\source\\repos\\HyperInventory\\HyperInventory\\wwwroot\\views\\index.html",
+              "RelativeDocumentMoniker": "HyperInventory\\wwwroot\\views\\index.html",
+              "ToolTip": "C:\\Users\\wacho\\source\\repos\\HyperInventory\\HyperInventory\\wwwroot\\views\\index.html",
+              "RelativeToolTip": "HyperInventory\\wwwroot\\views\\index.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-12-01T02:15:52.714Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "inventario.js",
+              "DocumentMoniker": "C:\\Users\\wacho\\source\\repos\\HyperInventory\\HyperInventory\\wwwroot\\views\\inventario.js",
+              "RelativeDocumentMoniker": "HyperInventory\\wwwroot\\views\\inventario.js",
+              "ToolTip": "C:\\Users\\wacho\\source\\repos\\HyperInventory\\HyperInventory\\wwwroot\\views\\inventario.js",
+              "RelativeToolTip": "HyperInventory\\wwwroot\\views\\inventario.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAOQAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-12-01T02:15:05.828Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "InventariosController.cs",
+              "DocumentMoniker": "C:\\Users\\wacho\\source\\repos\\HyperInventory\\HyperInventory\\Controllers\\InventariosController.cs",
+              "RelativeDocumentMoniker": "HyperInventory\\Controllers\\InventariosController.cs",
+              "ToolTip": "C:\\Users\\wacho\\source\\repos\\HyperInventory\\HyperInventory\\Controllers\\InventariosController.cs",
+              "RelativeToolTip": "HyperInventory\\Controllers\\InventariosController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-01T02:11:12.014Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "inventario.html",
+              "DocumentMoniker": "C:\\Users\\wacho\\source\\repos\\HyperInventory\\HyperInventory\\wwwroot\\views\\inventario.html",
+              "RelativeDocumentMoniker": "HyperInventory\\wwwroot\\views\\inventario.html",
+              "ToolTip": "C:\\Users\\wacho\\source\\repos\\HyperInventory\\HyperInventory\\wwwroot\\views\\inventario.html",
+              "RelativeToolTip": "HyperInventory\\wwwroot\\views\\inventario.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-12-01T02:11:05.22Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
