@@ -1,0 +1,441 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Vehículos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+            input[type="text"]:focus,
+            input[type="number"]:focus {
+                outline: none;
+                border-color: #667eea;
+            }
+
+        button {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+            button:hover {
+                background: #764ba2;
+            }
+
+            button.btn-secondary {
+                background: #6c757d;
+            }
+
+                button.btn-secondary:hover {
+                    background: #5a6268;
+                }
+
+            button.btn-danger {
+                background: #dc3545;
+            }
+
+                button.btn-danger:hover {
+                    background: #c82333;
+                }
+
+            button.btn-warning {
+                background: #ffc107;
+                color: #333;
+            }
+
+                button.btn-warning:hover {
+                    background: #e0a800;
+                }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .actions {
+            display: flex;
+            gap: 5px;
+        }
+
+            .actions button {
+                padding: 5px 10px;
+                font-size: 12px;
+            }
+
+        .message {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+            .message.success {
+                background: #d4edda;
+                color: #155724;
+                border: 1px solid #c3e6cb;
+            }
+
+            .message.error {
+                background: #f8d7da;
+                color: #721c24;
+                border: 1px solid #f5c6cb;
+            }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        #formTitle {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚗 Sistema de Gestión de Vehículos</h1>
+
+        <div id="message" class="message"></div>
+
+        <!-- Formulario de Búsqueda -->
+        <div class="section">
+            <h2>🔍 Buscar Vehículo</h2>
+            <form id="searchForm">
+                <div class="form-group">
+                    <label for="searchInput">Buscar por marca o modelo:</label>
+                    <input type="text" id="searchInput" placeholder="Ej: Toyota, Corolla...">
+                </div>
+                <div class="btn-group">
+                    <button type="submit">Buscar</button>
+                    <button type="button" class="btn-secondary" onclick="cargarVehiculos()">Mostrar Todos</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Formulario de Registro/Edición -->
+        <div class="section">
+            <h2 id="formTitle">➕ Registrar Nuevo Vehículo</h2>
+            <form id="vehiculoForm">
+                <input type="hidden" id="idVehiculo">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="marca">Marca:</label>
+                        <input type="text" id="marca" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modelo">Modelo:</label>
+                        <input type="text" id="modelo" required>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="year">Año:</label>
+                        <input type="number" id="year" required min="1900" max="2099">
+                    </div>
+                    <div class="form-group">
+                        <label for="num_motor">Número de Motor:</label>
+                        <input type="text" id="num_motor" required maxlength="25">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="num_chasis">Número de Chasis:</label>
+                    <input type="text" id="num_chasis" required maxlength="25">
+                </div>
+                <div class="btn-group">
+                    <button type="submit" id="submitBtn">Guardar</button>
+                    <button type="button" class="btn-secondary" onclick="cancelarEdicion()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Tabla de Vehículos -->
+        <div class="section">
+            <h2>📋 Lista de Vehículos</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Marca</th>
+                            <th>Modelo</th>
+                            <th>Año</th>
+                            <th>N° Motor</th>
+                            <th>N° Chasis</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vehiculosTableBody">
+                        <tr>
+                            <td colspan="7" style="text-align: center;">Cargando...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'https://localhost:7198/api/Vehiculoes';
+
+        // Cargar todos los vehículos al iniciar
+        window.onload = function () {
+            cargarVehiculos();
+        };
+
+        // Mostrar mensaje
+        function mostrarMensaje(texto, tipo) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = texto;
+            messageDiv.className = `message ${tipo}`;
+            messageDiv.style.display = 'block';
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        // Cargar todos los vehículos
+        async function cargarVehiculos() {
+            try {
+                const response = await fetch(API_URL);
+                const vehiculos = await response.json();
+                mostrarVehiculos(vehiculos);
+            } catch (error) {
+                mostrarMensaje('Error al cargar vehículos: ' + error.message, 'error');
+            }
+        }
+
+        // Buscar vehículos
+        document.getElementById('searchForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const buscar = document.getElementById('searchInput').value;
+
+            if (!buscar) {
+                cargarVehiculos();
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/buscar?buscar=${encodeURIComponent(buscar)}`);
+                const vehiculos = await response.json();
+                mostrarVehiculos(vehiculos);
+                if (vehiculos.length === 0) {
+                    mostrarMensaje('No se encontraron vehículos', 'error');
+                }
+            } catch (error) {
+                mostrarMensaje('Error al buscar: ' + error.message, 'error');
+            }
+        });
+
+        // Mostrar vehículos en la tabla
+        function mostrarVehiculos(vehiculos) {
+            const tbody = document.getElementById('vehiculosTableBody');
+
+            if (vehiculos.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">No hay vehículos registrados</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = vehiculos.map(v => `
+                    <tr>
+                        <td>${v.idVehiculo}</td>
+                        <td>${v.marca}</td>
+                        <td>${v.modelo}</td>
+                        <td>${v.year}</td>
+                        <td>${v.num_motor}</td>
+                        <td>${v.num_chasis || 'N/A'}</td>
+                        <td class="actions">
+                            <button class="btn-warning" onclick="editarVehiculo(${v.idVehiculo})">Editar</button>
+                            <button class="btn-danger" onclick="eliminarVehiculo(${v.idVehiculo})">Eliminar</button>
+                        </td>
+                    </tr>
+                `).join('');
+        }
+
+        // Guardar o actualizar vehículo
+        document.getElementById('vehiculoForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const idVehiculo = document.getElementById('idVehiculo').value;
+            const vehiculo = {
+                marca: document.getElementById('marca').value,
+                modelo: document.getElementById('modelo').value,
+                year: parseInt(document.getElementById('year').value),
+                num_motor: document.getElementById('num_motor').value,
+                num_chasis: document.getElementById('num_chasis').value
+            };
+
+            try {
+                let response;
+                if (idVehiculo) {
+                    // Actualizar
+                    vehiculo.idVehiculo = parseInt(idVehiculo);
+                    response = await fetch(`${API_URL}/${idVehiculo}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(vehiculo)
+                    });
+                    mostrarMensaje('Vehículo actualizado exitosamente', 'success');
+                } else {
+                    // Crear
+                    response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(vehiculo)
+                    });
+                    mostrarMensaje('Vehículo registrado exitosamente', 'success');
+                }
+
+                if (response.ok) {
+                    cancelarEdicion();
+                    cargarVehiculos();
+                } else {
+                    mostrarMensaje('Error al guardar el vehículo', 'error');
+                }
+            } catch (error) {
+                mostrarMensaje('Error: ' + error.message, 'error');
+            }
+        });
+
+        // Editar vehículo
+        async function editarVehiculo(id) {
+            try {
+                const response = await fetch(`${API_URL}/${id}`);
+                const vehiculo = await response.json();
+
+                document.getElementById('idVehiculo').value = vehiculo.idVehiculo;
+                document.getElementById('marca').value = vehiculo.marca;
+                document.getElementById('modelo').value = vehiculo.modelo;
+                document.getElementById('year').value = vehiculo.year;
+                document.getElementById('num_motor').value = vehiculo.num_motor;
+                document.getElementById('num_chasis').value = vehiculo.num_chasis || vehiculo.Num_chasis;
+
+                document.getElementById('formTitle').textContent = '✏️ Editar Vehículo';
+                document.getElementById('submitBtn').textContent = 'Actualizar';
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (error) {
+                mostrarMensaje('Error al cargar el vehículo: ' + error.message, 'error');
+            }
+        }
+
+        // Eliminar vehículo
+        async function eliminarVehiculo(id) {
+            if (!confirm('¿Está seguro de eliminar este vehículo?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    mostrarMensaje('Vehículo eliminado exitosamente', 'success');
+                    cargarVehiculos();
+                } else {
+                    mostrarMensaje('Error al eliminar el vehículo', 'error');
+                }
+            } catch (error) {
+                mostrarMensaje('Error: ' + error.message, 'error');
+            }
+        }
+
+        // Cancelar edición
+        function cancelarEdicion() {
+            document.getElementById('vehiculoForm').reset();
+            document.getElementById('idVehiculo').value = '';
+            document.getElementById('formTitle').textContent = '➕ Registrar Nuevo Vehículo';
+            document.getElementById('submitBtn').textContent = 'Guardar';
+        }
+    </script>
+</body>
+</html>

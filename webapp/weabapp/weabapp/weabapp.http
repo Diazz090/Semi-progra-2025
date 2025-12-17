@@ -1,0 +1,6 @@
+@weabapp_HostAddress = http://localhost:5293
+
+GET {{weabapp_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

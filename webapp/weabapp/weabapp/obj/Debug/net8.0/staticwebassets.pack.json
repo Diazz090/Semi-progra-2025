@@ -1,0 +1,73 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\sharo\\source\\repos\\weabapp\\weabapp\\wwwroot\\img\\ugb-logo.webp",
+      "PackagePath": "staticwebassets\\img\\ugb-logo.webp"
+    },
+    {
+      "Id": "C:\\Users\\sharo\\source\\repos\\weabapp\\weabapp\\wwwroot\\views\\alumno.html",
+      "PackagePath": "staticwebassets\\views\\alumno.html"
+    },
+    {
+      "Id": "C:\\Users\\sharo\\source\\repos\\weabapp\\weabapp\\wwwroot\\views\\app.js",
+      "PackagePath": "staticwebassets\\views\\app.js"
+    },
+    {
+      "Id": "C:\\Users\\sharo\\source\\repos\\weabapp\\weabapp\\wwwroot\\views\\busqueda_alumno.html",
+      "PackagePath": "staticwebassets\\views\\busqueda_alumno.html"
+    },
+    {
+      "Id": "C:\\Users\\sharo\\source\\repos\\weabapp\\weabapp\\wwwroot\\views\\busqueda_docente.html",
+      "PackagePath": "staticwebassets\\views\\busqueda_docente.html"
+    },
+    {
+      "Id": "C:\\Users\\sharo\\source\\repos\\weabapp\\weabapp\\wwwroot\\views\\busqueda_materia.html",
+      "PackagePath": "staticwebassets\\views\\busqueda_materia.html"
+    },
+    {
+      "Id": "C:\\Users\\sharo\\source\\repos\\weabapp\\weabapp\\wwwroot\\views\\busqueda_matricula.html",
+      "PackagePath": "staticwebassets\\views\\busqueda_matricula.html"
+    },
+    {
+      "Id": "C:\\Users\\sharo\\source\\repos\\weabapp\\weabapp\\wwwroot\\views\\busqueda_periodo.html",
+      "PackagePath": "staticwebassets\\views\\busqueda_periodo.html"
+    },
+    {
+      "Id": "C:\\Users\\sharo\\source\\repos\\weabapp\\weabapp\\wwwroot\\views\\docente.html",
+      "PackagePath": "staticwebassets\\views\\docente.html"
+    },
+    {
+      "Id": "C:\\Users\\sharo\\source\\repos\\weabapp\\weabapp\\wwwroot\\views\\index.html",
+      "PackagePath": "staticwebassets\\views\\index.html"
+    },
+    {
+      "Id": "C:\\Users\\sharo\\source\\repos\\weabapp\\weabapp\\wwwroot\\views\\materia.html",
+      "PackagePath": "staticwebassets\\views\\materia.html"
+    },
+    {
+      "Id": "C:\\Users\\sharo\\source\\repos\\weabapp\\weabapp\\wwwroot\\views\\matricula.html",
+      "PackagePath": "staticwebassets\\views\\matricula.html"
+    },
+    {
+      "Id": "C:\\Users\\sharo\\source\\repos\\weabapp\\weabapp\\wwwroot\\views\\periodo.html",
+      "PackagePath": "staticwebassets\\views\\periodo.html"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.weabapp.props",
+      "PackagePath": "build\\weabapp.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.weabapp.props",
+      "PackagePath": "buildMultiTargeting\\weabapp.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.weabapp.props",
+      "PackagePath": "buildTransitive\\weabapp.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.weabapp.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

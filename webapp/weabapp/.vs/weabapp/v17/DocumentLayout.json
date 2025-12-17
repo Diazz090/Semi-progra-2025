@@ -1,0 +1,93 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Roberto\\source\\repos\\Semi-progra-2025\\webapp\\weabapp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5EED20B9-9D11-41A7-AF58-C97E6D131E53}|weabapp\\weabapp.csproj|c:\\users\\roberto\\source\\repos\\semi-progra-2025\\webapp\\weabapp\\weabapp\\wwwroot\\views\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{5EED20B9-9D11-41A7-AF58-C97E6D131E53}|weabapp\\weabapp.csproj|solutionrelative:weabapp\\wwwroot\\views\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5EED20B9-9D11-41A7-AF58-C97E6D131E53}|weabapp\\weabapp.csproj|c:\\users\\roberto\\source\\repos\\semi-progra-2025\\webapp\\weabapp\\weabapp\\models\\vehiculo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5EED20B9-9D11-41A7-AF58-C97E6D131E53}|weabapp\\weabapp.csproj|solutionrelative:weabapp\\models\\vehiculo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5EED20B9-9D11-41A7-AF58-C97E6D131E53}|weabapp\\weabapp.csproj|c:\\users\\roberto\\source\\repos\\semi-progra-2025\\webapp\\weabapp\\weabapp\\models\\vehiculodbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5EED20B9-9D11-41A7-AF58-C97E6D131E53}|weabapp\\weabapp.csproj|solutionrelative:weabapp\\models\\vehiculodbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5EED20B9-9D11-41A7-AF58-C97E6D131E53}|weabapp\\weabapp.csproj|c:\\users\\roberto\\source\\repos\\semi-progra-2025\\webapp\\weabapp\\weabapp\\controllers\\vehiculoescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5EED20B9-9D11-41A7-AF58-C97E6D131E53}|weabapp\\weabapp.csproj|solutionrelative:weabapp\\controllers\\vehiculoescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 193,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "VehiculoDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\Roberto\\source\\repos\\Semi-progra-2025\\webapp\\weabapp\\weabapp\\Models\\VehiculoDbContext.cs",
+              "RelativeDocumentMoniker": "weabapp\\Models\\VehiculoDbContext.cs",
+              "ToolTip": "C:\\Users\\Roberto\\source\\repos\\Semi-progra-2025\\webapp\\weabapp\\weabapp\\Models\\VehiculoDbContext.cs",
+              "RelativeToolTip": "weabapp\\Models\\VehiculoDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T20:03:37.327Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\Users\\Roberto\\source\\repos\\Semi-progra-2025\\webapp\\weabapp\\weabapp\\wwwroot\\views\\index.html",
+              "RelativeDocumentMoniker": "weabapp\\wwwroot\\views\\index.html",
+              "ToolTip": "C:\\Users\\Roberto\\source\\repos\\Semi-progra-2025\\webapp\\weabapp\\weabapp\\wwwroot\\views\\index.html",
+              "RelativeToolTip": "weabapp\\wwwroot\\views\\index.html",
+              "ViewState": "AgIAAPAAAAAAAAAAAAAAAAoBAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-12-17T19:59:37.166Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Vehiculo.cs",
+              "DocumentMoniker": "C:\\Users\\Roberto\\source\\repos\\Semi-progra-2025\\webapp\\weabapp\\weabapp\\Models\\Vehiculo.cs",
+              "RelativeDocumentMoniker": "weabapp\\Models\\Vehiculo.cs",
+              "ToolTip": "C:\\Users\\Roberto\\source\\repos\\Semi-progra-2025\\webapp\\weabapp\\weabapp\\Models\\Vehiculo.cs",
+              "RelativeToolTip": "weabapp\\Models\\Vehiculo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T19:56:28.364Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "VehiculoesController.cs",
+              "DocumentMoniker": "C:\\Users\\Roberto\\source\\repos\\Semi-progra-2025\\webapp\\weabapp\\weabapp\\Controllers\\VehiculoesController.cs",
+              "RelativeDocumentMoniker": "weabapp\\Controllers\\VehiculoesController.cs",
+              "ToolTip": "C:\\Users\\Roberto\\source\\repos\\Semi-progra-2025\\webapp\\weabapp\\weabapp\\Controllers\\VehiculoesController.cs",
+              "RelativeToolTip": "weabapp\\Controllers\\VehiculoesController.cs",
+              "ViewState": "AgIAAFMAAAAAAAAAAAAUwEsAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T17:41:44.491Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
